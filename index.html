@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 ✨</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+body{background:radial-gradient(circle at top,#6b141a,#2b060a);min-height:100vh;display:flex;justify-content:center;align-items:center;font-family:'Cairo',sans-serif;color:#450a0a;overflow-x:hidden;padding:20px 14px}
+.snow{position:fixed;top:-15px;color:rgba(255,255,255,.55);font-size:13px;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+.screen{display:none;width:100%;max-width:360px;z-index:5;animation:fade .4s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.scard{background:#f7efe1;border-radius:26px;padding:28px 18px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,.65);border-top:10px solid #fff}
+.yr{font-family:'Playfair Display',serif;font-size:1.95rem;color:#c28b2c;letter-spacing:2px;margin-bottom:6px}
+.hrt{width:80px;height:80px;margin:4px auto 10px;background:linear-gradient(135deg,#ef4444,#991b1b);border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:2.2rem;border:4px solid #fcd34d;animation:sw 2.5s infinite}
+@keyframes sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.ttl{font-family:'Playfair Display',serif;font-style:italic;font-size:1.85rem;color:#3d0c11}
+.sub{font-size:.86rem;color:#78350f;margin:4px 0 16px}
+.tgrid{display:flex;justify-content:center;gap:6px;direction:ltr;margin-bottom:16px}
+.tb{background:#fff;border:2px solid #e7dcc8;border-radius:12px;padding:7px;min-width:58px}
+.tb span{display:block;font-size:1.2rem;font-weight:800;color:#8c1d24}
+.tb small{font-size:.65rem;color:#78350f;font-weight:700}
+.ubtn{background:#d6d3d1;color:#78716c;border:none;width:100%;padding:13px;border-radius:50px;font-size:1rem;font-weight:700;cursor:not-allowed;direction:ltr}
+.ubtn.ok{background:linear-gradient(#8c1d24,#5c0f14);color:#fff;cursor:pointer;box-shadow:0 8px 20px rgba(92,15,20,.45)}
+.tsec{text-align:center;color:#fff}
+.tbox{position:relative;width:240px;height:250px;margin:0 auto}
+.hi{position:absolute;width:34px;height:34px;border-radius:50%;background:#b91c1c;border:2px solid #fbbf24;display:flex;justify-content:center;align-items:center;font-size:1rem;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.gbox{background:#991b1b;border-radius:18px;padding:12px;border-top:5px solid #ef4444;display:flex;justify-content:space-around;margin-top:-8px}
+.ob{width:46px;height:46px;border-radius:50%;background:#fde68a;border:2px solid #f59e0b;display:flex;justify-content:center;align-items:center;font-size:1.35rem;cursor:pointer}
+.wheel-wrap{position:relative;width:175px;height:175px;margin:12px auto}
+.wheel{width:100%;height:100%;border-radius:50%;border:5px solid #fbbf24;background:conic-gradient(#991b1b 0 90deg,#b45309 90deg 180deg,#dc2626 180deg 270deg,#7f1d1d 270deg 360deg);display:flex;justify-content:center;align-items:center;transition:transform 2.5s cubic-bezier(.17,.67,.12,.99)}
+.w-center{width:42px;height:42px;background:#fff;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:1.2rem;border:3px solid #f59e0b}
+.w-ptr{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:1.4rem;color:#991b1b;z-index:3}
+.w-res{min-height:46px;background:#fff;border:2px dashed #fbbf24;border-radius:12px;padding:8px;margin-top:10px;font-size:.88rem;font-weight:700;color:#8c1d24;display:flex;align-items:center;justify-content:center}
+.nbtn{background:#f7efe1;color:#6b141a;border:none;padding:9px 28px;border-radius:50px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;font-weight:700;margin-top:14px;cursor:pointer;direction:ltr}
+.letter-sheet{background:#f7efe1;border-radius:22px;padding:26px 18px;text-align:center;line-height:1.95;font-size:.95rem;font-weight:700;color:#4a2511;box-shadow:0 25px 50px rgba(0,0,0,.7);border-top:10px solid #fff}
+.letter-sheet p{margin-bottom:12px}
+.sig{margin-top:10px;font-family:monospace;font-size:.75rem;color:#92400e;direction:ltr}
+</style>
+</head>
+<body>
+
+<div class="screen active" id="s1">
+  <div class="scard">
+    <div class="yr">· 2027 ·</div>
+    <div class="hrt">✨</div>
+    <div class="ttl">happy new year</div>
+    <div class="sub">مقفولة لحد الساعة 12:00 ليلة رأس السنة 🔒</div>
+    <div class="tgrid">
+      <div class="tb"><span id="d">--</span><small>يوم</small></div>
+      <div class="tb"><span id="h">--</span><small>ساعة</small></div>
+      <div class="tb"><span id="m">--</span><small>دقيقة</small></div>
+      <div class="tb"><span id="s">--</span><small>ثانية</small></div>
+    </div>
+    <button class="ubtn" id="ub" onclick="if(ok)go(2)">🔒 Locked until 12:00</button>
+  </div>
+</div>
+
+<div class="screen" id="s2">
+  <div class="tsec">
+    <h2 style="margin-bottom:4px">زيني شجرتنا 🎄</h2>
+    <p id="tst" style="font-size:.84rem;color:#fde047;margin-bottom:8px">اضغطي على الزينة اللي في الصندوق 👇</p>
+    <div class="tbox" id="tb">
+      <svg viewBox="0 0 240 250" width="100%" height="100%">
+        <rect x="104" y="200" width="32" height="32" fill="#78350f"/>
+        <polygon points="120,25 60,105 180,105" fill="#15803d"/>
+        <polygon points="120,65 45,155 195,155" fill="#166534"/>
+        <polygon points="120,110 30,205 210,205" fill="#14532d"/>
+        <path d="M108 30 Q120 5 135 30 Z" fill="#dc2626"/>
+        <circle cx="100" cy="85" r="4" fill="#fde047"/><circle cx="140" cy="85" r="4" fill="#38bdf8"/>
+        <circle cx="85" cy="135" r="4" fill="#f472b6"/><circle cx="155" cy="135" r="4" fill="#4ade80"/>
+      </svg>
+    </div>
+    <div class="gbox">
+      <div class="ob" onclick="ao(this,'⭐',55,103,'سنة كلها نجاح وتفوق ✨')">⭐</div>
+      <div class="ob" onclick="ao(this,'🎀',105,75,'راحة بال وفرحة دايمة 🌸')">🎀</div>
+      <div class="ob" onclick="ao(this,'🔔',105,130,'تحقيق كل اللي بتتمنيه 💫')">🔔</div>
+      <div class="ob" onclick="ao(this,'✨',155,103,'أيام حلوة وذكريات جميلة 🎆')">✨</div>
+    </div>
+    <button class="nbtn" id="nb" style="display:none" onclick="go(3)">next &gt;</button>
+  </div>
+</div>
+
+<div class="screen" id="s3">
+  <div class="scard">
+    <div class="yr" style="font-size:1.45rem">عجلة حظ 2027 🎡</div>
+    <p style="font-size:.84rem;color:#78350f">لفي العجلة وشوفي أول أمنية ليكي في السنة الجديدة</p>
+    <div class="wheel-wrap">
+      <div class="w-ptr">▼</div>
+      <div class="wheel" id="whl" onclick="spin()"><div class="w-center">✨</div></div>
+    </div>
+    <button class="ubtn ok" onclick="spin()">لفي العجلة 🎯</button>
+    <div class="w-res" id="wRes">اضغطي على الزرار عشان تلفي العجلة</div>
+    <button class="nbtn" id="nb2" style="display:none;background:#8c1d24;color:#fff" onclick="go(4)">next &gt;</button>
+  </div>
+</div>
+
+<div class="screen" id="s4">
+  <div class="letter-sheet">
+    <p>سنة جديدة بتبدأ وبجد مبسوط بوجودك وبتمنالك دايمًا أيام حلوة وتفاصيل أجمل من كل اللي فات. ✨</p>
+    <p>يمكن مش عارف السنة دي مخبية إيه، بس بتمنى تكون سنة خير عليكي وتحققيلك فيها كل اللي نفسك فيه وتفضلي دايمًا بخير وسعادة. 🌸</p>
+    <p>كل سنة وإنتِ طيبة وبخير 2027 ✨</p>
+    <div class="sig">&lt;coded by="hi1m_a777" /&gt;</div>
+  </div>
+  <div style="text-align:center"><button class="nbtn" onclick="go(1)">replay ↺</button></div>
+</div>
+
+<script>
+for(var i=0;i<22;i++){var s=document.createElement('div');s.className='snow';s.innerHTML='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=Math.random()*4+4+'s';document.body.appendChild(s)}
+var t=new Date("Jan 1, 2027 00:00:00").getTime(),ok=false;
+function tk(){var f=t-Date.now();if(f<=0){ok=true;var b=document.getElementById("ub");b.classList.add("ok");b.innerHTML="🔓 Open Gift";return}var d=Math.floor(f/864e5),h=Math.floor(f%864e5/36e5),m=Math.floor(f%36e5/6e4),s=Math.floor(f%6e4/1e3);document.getElementById("d").innerText=d<10?"0"+d:d;document.getElementById("h").innerText=h<10?"0"+h:h;document.getElementById("m").innerText=m<10?"0"+m:m;document.getElementById("s").innerText=s<10?"0"+s:s}
+tk();setInterval(tk,1e3);
+var c=0;
+function ao(e,ic,t,l,w){if(e.style.opacity==='0.3')return;e.style.opacity='0.3';document.getElementById('tst').innerText=w;var d=document.createElement('div');d.className='hi';d.innerText=ic;d.style.top=t+'px';d.style.left=l+'px';document.getElementById('tb').appendChild(d);if(++c>=4)document.getElementById('nb').style.display='inline-block'}
+var spun=false,wishes=["سنة كلها نجاح وتفوق في دراستك ✨","أخبار حلوة هتفرحك قريب جدًا 🌸","راحة بال وسعادة متفارقش أيامك 💫","تحقيق أكبر هدف بتحلمي بيه في 2027 🎯"];
+function spin(){if(spun)return;spun=true;document.getElementById('whl').style.transform='rotate('+(1080+Math.floor(Math.random()*360))+'deg)';setTimeout(function(){document.getElementById('wRes').innerText=wishes[Math.floor(Math.random()*wishes.length)];document.getElementById('nb2').style.display='inline-block'},2500)}
+function go(n){document.querySelectorAll('.screen').forEach(function(x){x.classList.remove('active')});document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0)}
+</script>
+</body>
+</html>
